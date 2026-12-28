@@ -6,6 +6,18 @@ above an articulated humanoid controller. This repository is separate from the
 original [Assured Autonomy research](https://github.com/rbajaj5/delay-aware-runtime-assurance-lab)
 and [RAG](https://github.com/rbajaj5/assured-autonomy-rag).
 
+### From message integrity to actuator control
+
+A retry must not start a second movement. The receiver checks session and
+command identity, then checks physical preconditions again before acting.
+In the missing-receipt simulation it blocked **270 duplicate attempts** and
+executed **five skills**. That is a message count, not an accident count.
+The ledger lives in memory and does not cover recovery after a crash.
+
+[Supervisor](laundry_task/supervisor.py) ·
+[Replay, stale-session and release tests](laundry_task/test_supervisor.py) ·
+[Related fleet case study](https://github.com/rbajaj5/delay-aware-runtime-assurance-lab/tree/main/case_studies/command_integrity)
+
 [![Watch the GPU-backed washer-opening and cloth-loading demonstration](laundry_task/output/task_preview_0680.jpg)](https://github.com/rbajaj5/humanoid-laundry-queues/releases/download/laundry-task-2026-10-24/humanoid_laundry_task_narrated.mp4)
 
 **[Watch / download the new narrated MP4 (66 seconds, 1080p)](https://github.com/rbajaj5/humanoid-laundry-queues/releases/download/laundry-task-2026-10-24/humanoid_laundry_task_narrated.mp4)**
